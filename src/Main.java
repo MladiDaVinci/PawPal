@@ -1,16 +1,14 @@
+import com.mongodb.client.MongoDatabase;
+
 public class Main {
     public static void main(String[] args) {
 
-        Pas rex = new Pas ("Rex", 3, "Mješanac", "U skloništu", "Srednji");
+        MongoDatabase database = MongoDBConnection.connect();
+        if (database == null) {
+            return;
+        }
 
-        System.out.println(rex.getIme());
-        System.out.println(rex.getDob());
-        System.out.println(rex.getPasmina());
-        System.out.println(rex.getStatus());
-        System.out.println(rex.getVelicina());
-        rex.setStatus("Udomljen");
-        System.out.println(rex.getStatus());
-
-
+        System.out.println("Aplikacija koristi bazu: " + database.getName());
+        MongoDBConnection.disconnect();
     }
 }

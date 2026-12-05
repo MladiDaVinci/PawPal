@@ -90,5 +90,21 @@ public class PasDAO {
         }
     }
 
+    public void dodavanjePocetnihPasa(){
+
+        if(getSviPsi().isEmpty()){
+            Pas rex = new Pas("Rex", 3, "Mješanac", "U skloništu", "Srednji");
+            Pas luna = new Pas("Luna", 2, "Labrador", "U skloništu", "Veliki");
+            Pas boris = new Pas("Boris", 7, "Mješanac", "U skloništu", "Srednji");
+            Pas zara = new Pas("Zara", 1, "Husky", "U skloništu", "Veliki");
+
+            dodavanjePsa(rex);
+            dodavanjePsa(luna);
+            dodavanjePsa(boris);
+            dodavanjePsa(zara);
+
+        }
+    }
+
     }
 

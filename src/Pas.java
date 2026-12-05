@@ -1,4 +1,7 @@
+import org.bson.Document;
+import org.bson.types.ObjectId;
 public class Pas {
+    private ObjectId id;
     private String ime;
     private int dob;
     private String pasmina;
@@ -25,32 +28,54 @@ public class Pas {
         return dob;
 
     }
-
     public void setDob(int dob) {
+
         this.dob = dob;
     }
         //getteri i setteri za pasminu
     public String getPasmina() {
+
         return pasmina;
     }
 
     public void setPasmina(String pasmina) {
+
         this.pasmina = pasmina;
     }
         //getter i setter za status
     public String getStatus() {
+
         return status;
     }
 
     public void setStatus(String status) {
+
         this.status = status;
     }
         //getteri i setteri za veličinu
     public String getVelicina() {
+
         return velicina;
     }
 
     public void setVelicina(String velicina) {
+
         this.velicina = velicina;
     }
+
+    public ObjectId getId() {
+        return id;
+    }
+    public void setId(ObjectId id) {
+        this.id = id;
+    }
+
+    public Document toDocument() {
+        return new Document("ime", ime)
+                .append("dob", dob)
+                .append("pasmina", pasmina)
+                .append("status", status)
+                .append("velicina", velicina);
+    }
+
 }

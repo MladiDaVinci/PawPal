@@ -60,5 +60,20 @@ public class PasDAO {
 
     }
 
+    public void brisanjePsa(String id){
+
+        ObjectId objectid = new ObjectId(id);
+
+        var rezultat = collection.deleteOne(
+                Filters.eq("_id", objectid)
+        );
+
+        if (rezultat.getDeletedCount() > 0){
+            System.out.println("Pas je uspješno izbrisan");
+        }else{
+            System.out.println("Pas nije pronađen");
+        }
+    }
+
     }
 

@@ -1,6 +1,5 @@
 import com.mongodb.client.MongoDatabase;
 
-import javax.swing.plaf.synth.SynthDesktopIconUI;
 
 public class Main {
     public static void main(String[] args) {
@@ -14,6 +13,7 @@ public class Main {
         Pas pas = new Pas("Rex", 3, "Mješanac", "U skloništu", "Srednji");
 
         //pasDAO.dodavanjePsa(pas);
+        //pasDAO.azuriranjePsa("6b13f4219c7a1267eed751da", "Rex", 4, "Mješanac", "U skloništu", "Srednji");
 
         for(Pas p : pasDAO.getSviPsi()){
             System.out.println(p.getIme());

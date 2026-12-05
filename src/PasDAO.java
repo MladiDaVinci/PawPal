@@ -3,6 +3,9 @@ import com.mongodb.client.MongoDatabase;
 import com.mongodb.client.MongoCursor;
 import org.bson.Document;
 import java.util.ArrayList;
+import com.mongodb.client.model.Filters;
+import com.mongodb.client.model.Updates;
+import org.bson.types.ObjectId;
 
 public class PasDAO {
     private MongoCollection <Document> collection;
@@ -32,6 +35,29 @@ public class PasDAO {
             lista.add(pas);
         }
         return lista;
+    }
+
+    public void azuriranjePsa(String id, String NovoIme, int NovaDob, String NovaPasmina, String NoviStatus, String NovaVelicina) {
+
+        ObjectId objectid = new ObjectId(id);
+
+        var rezultat = collection.updateOne(
+                Filters.eq("_id", objectid),
+                Updates.combine(
+                        Updates.set("ime", NovoIme),
+                        Updates.set("dob", NovaDob),
+                        Updates.set("pasmina", NovaPasmina),
+                        Updates.set("status", NoviStatus),
+                        Updates.set("velicina", NovaVelicina)
+
+                )
+        );
+        if(rezultat.getMatchedCount() > 0){
+            System.out.println("Pas je uspješno ažuriran");
+        }else{
+            System.out.println("Pas nije pronađen");
+        }
+
     }
 
     }

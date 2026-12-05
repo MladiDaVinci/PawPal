@@ -13,8 +13,9 @@ public class Main {
         Pas pas = new Pas("Rex", 3, "Mješanac", "U skloništu", "Srednji");
 
         //pasDAO.dodavanjePsa(pas);
-        //pasDAO.azuriranjePsa("6b13f4219c7a1267eed751da", "Rex", 4, "Mješanac", "U skloništu", "Srednji");
+        //pasDAO.azuriranjePsa("6b13f3661537532f172a1648", "Rex", 4, "Mješanac", "U skloništu", "Srednji");
         //pasDAO.brisanjePsa("6b13f4219c7a1267eed751da");
+        //pasDAO.udomljavanjePsa("6b13f3661537532f172a1648");
 
         for(Pas p : pasDAO.getSviPsi()){
             System.out.println(p.getIme());

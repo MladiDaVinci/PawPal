@@ -75,5 +75,20 @@ public class PasDAO {
         }
     }
 
+    public void udomljavanjePsa(String id){
+
+        ObjectId objectid = new ObjectId(id);
+
+        var rezultat = collection.updateOne(
+                Filters.eq("_id", objectid),
+                Updates.set("status", "Udomljen")
+        );
+        if(rezultat.getMatchedCount() > 0){
+            System.out.println("Pas je uspješno udomljen");
+        }else{
+            System.out.println("Pas nije pronađen");
+        }
+    }
+
     }
 

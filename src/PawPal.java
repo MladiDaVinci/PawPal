@@ -37,6 +37,11 @@ public class PawPal {
             try {
                 String ime = imeField.getText();
                 int dob = Integer.parseInt(dobField.getText());
+                if(dob < 0){
+                    JOptionPane.showMessageDialog(null,
+                            "Dob psa ne može biti negativna.");
+                    return;
+                }
                 String pasmina = pasminaField.getText();
                 String status = (String) statusCombo.getSelectedItem();
                 String velicina = (String) velicinaCombo.getSelectedItem();
@@ -87,6 +92,11 @@ public class PawPal {
 
             String ime = imeField.getText();
             int dob = Integer.parseInt(dobField.getText());
+            if(dob < 0){
+                JOptionPane.showMessageDialog(null,
+                        "Dob psa ne može biti negativna.");
+                return;
+            }
             String pasmina = pasminaField.getText();
             String status = (String) statusCombo.getSelectedItem();
             String velicina = (String) velicinaCombo.getSelectedItem();
@@ -184,6 +194,7 @@ public class PawPal {
             });
         }
         psiTable.setModel(model);
+        psiTable.setDefaultEditor(Object.class, null);
     }
 
     private void exportIzvjestaja() {

@@ -130,6 +130,29 @@ public class PawPal {
                 pasminaField.setText("");
             }
         });
+
+        udomiButton.addActionListener(e -> {
+            int red = psiTable.getSelectedRow();
+
+            if(red == -1){
+                JOptionPane.showMessageDialog(null,
+                        "Odaberite psa iz tabele.");
+                return;
+            }
+
+            int potvrda= JOptionPane.showConfirmDialog(null,
+                    "Jeste li sigurni da želite udomiti ovog psa?",
+                    "Potvrda udomljavanja", JOptionPane.YES_NO_OPTION);
+
+            if(potvrda == JOptionPane.YES_OPTION){
+                Pas pas = lista.get(red);
+
+                pasDAO.udomljavanjePsa(pas.getId().toString());
+
+                ucitajPseUTabelu();
+
+            }
+        });
     }
 
     private void ucitajPseUTabelu() {

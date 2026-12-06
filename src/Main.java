@@ -1,5 +1,7 @@
 import com.mongodb.client.MongoDatabase;
 
+import javax.swing.*;
+
 
 public class Main {
     public static void main(String[] args) {
@@ -10,22 +12,13 @@ public class Main {
         }
         PasDAO pasDAO = new PasDAO(database);
 
-        Pas pas = new Pas("Rex", 3, "Mješanac", "U skloništu", "Srednji");
-
-        //pasDAO.dodavanjePsa(pas);
-        //pasDAO.azuriranjePsa("6b13f3661537532f172a1648", "Rex", 4, "Mješanac", "U skloništu", "Srednji");
-        //pasDAO.brisanjePsa("6b13f3661537532f172a1648");
-        //pasDAO.udomljavanjePsa("6b13f3661537532f172a1648");
         pasDAO.dodavanjePocetnihPasa();
 
-        for(Pas p : pasDAO.getSviPsi()){
-            System.out.println(p.getIme());
-            System.out.println(p.getDob());
-            System.out.println(p.getPasmina());
-            System.out.println(p.getStatus());
-            System.out.println(p.getVelicina());
-        }
+       JFrame frame = new JFrame("PawPal Kartoteka");
+       frame.setContentPane(new PawPal(pasDAO).getMainPanel());
+       frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
+       frame.setSize(700, 550);
+       frame.setVisible(true);
 
-        MongoDBConnection.disconnect();
     }
 }

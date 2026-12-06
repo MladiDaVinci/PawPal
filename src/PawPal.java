@@ -183,8 +183,13 @@ public class PawPal {
     private void ucitajPseUTabelu() {
         lista = pasDAO.getSviPsi();
 
-        DefaultTableModel model = new DefaultTableModel();
-
+        DefaultTableModel model = new DefaultTableModel() {
+            @Override
+            //Iskljucivanje uredjivanja tabele
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
         model.addColumn("Ime");
         model.addColumn("Dob");
         model.addColumn("Pasmina");
@@ -203,7 +208,7 @@ public class PawPal {
             });
         }
         psiTable.setModel(model);
-        psiTable.setDefaultEditor(Object.class, null);
+
     }
 
     //Metoda za export izvjestaja u txt fajl

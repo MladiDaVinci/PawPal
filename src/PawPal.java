@@ -24,6 +24,7 @@ public class PawPal {
     private JButton exportButton;
     private JTable psiTable;
 
+
     private PasDAO pasDAO;
     private ArrayList<Pas> lista;
 
@@ -33,10 +34,12 @@ public class PawPal {
 
         ucitajPseUTabelu();
 
+        //Upis psa
         upisButton.addActionListener(e -> {
             try {
                 String ime = imeField.getText();
                 int dob = Integer.parseInt(dobField.getText());
+                //Provjera negativne dobi
                 if(dob < 0){
                     JOptionPane.showMessageDialog(null,
                             "Dob psa ne može biti negativna.");
@@ -45,6 +48,7 @@ public class PawPal {
                 String pasmina = pasminaField.getText();
                 String status = (String) statusCombo.getSelectedItem();
                 String velicina = (String) velicinaCombo.getSelectedItem();
+                //Provjera da li su ime i pasmina upisani
                 if(ime.isEmpty() || pasmina.isEmpty()){
                     JOptionPane.showMessageDialog(null,
                             "Ime i pasmina ne mogu biti prazni.");
@@ -65,6 +69,7 @@ public class PawPal {
             }
         });
 
+        //Izbor psa iz tabele
         psiTable.getSelectionModel().addListSelectionListener(e -> {
             int red = psiTable.getSelectedRow();
 
@@ -79,6 +84,7 @@ public class PawPal {
             }
         });
 
+        //Azuriranje psa
         azuriranjeButton.addActionListener(e -> {
             int red = psiTable.getSelectedRow();
 
@@ -117,6 +123,7 @@ public class PawPal {
         }
         });
 
+        //Brisanje psa
         brisanjeButton.addActionListener(e -> {
             int red =  psiTable.getSelectedRow();
 
@@ -143,6 +150,7 @@ public class PawPal {
             }
         });
 
+        //Udomljavanje psa
         udomiButton.addActionListener(e -> {
             int red = psiTable.getSelectedRow();
 
@@ -171,6 +179,7 @@ public class PawPal {
         });
     }
 
+    //Metoda za ucitavanje pasa u tabelu
     private void ucitajPseUTabelu() {
         lista = pasDAO.getSviPsi();
 
@@ -197,19 +206,23 @@ public class PawPal {
         psiTable.setDefaultEditor(Object.class, null);
     }
 
+    //Metoda za export izvjestaja u txt fajl
     private void exportIzvjestaja() {
         ArrayList<Pas> psi = pasDAO.getSviPsi();
 
         int ukupno = psi.size();
 
+        //Brojac pasa po statusu
         int uSklonistu = 0;
         int udomljeni = 0;
         int naLijecenju = 0;
 
+        //Brojac pasa po velicini
         int mali = 0;
         int srednji = 0;
         int veliki = 0;
 
+        //Prolazak kroz listu i brojanje
         for (Pas p : psi) {
             if (p.getStatus().equals("U skloništu")) {
                 uSklonistu++;
@@ -260,6 +273,7 @@ public class PawPal {
         }
     }
 
+    //Getter za glavni panel
     public JPanel getMainPanel() {
         return mainPanel;
     }

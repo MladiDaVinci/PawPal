@@ -10,14 +10,19 @@ import org.bson.types.ObjectId;
 public class PasDAO {
     private MongoCollection <Document> collection;
 
+    //Povezivanje sa kolekcijom
     public PasDAO(MongoDatabase database) {
         this.collection = database.getCollection("psi");
     }
 
+    //Dodavanje psa
     public void dodavanjePsa(Pas pas) {
         collection.insertOne(pas.toDocument());}
 
+
     public ArrayList<Pas> getSviPsi() {
+
+        //Kreiranje liste i dohvatanje dokumenata iz kolekcije
         ArrayList<Pas> lista = new ArrayList<>();
         MongoCursor <Document> cursor = collection.find().iterator();
 
@@ -37,6 +42,7 @@ public class PasDAO {
         return lista;
     }
 
+    //Azuriranje psa
     public void azuriranjePsa(String id, String NovoIme, int NovaDob, String NovaPasmina, String NoviStatus, String NovaVelicina) {
 
         ObjectId objectid = new ObjectId(id);
@@ -60,6 +66,7 @@ public class PasDAO {
 
     }
 
+    //Brisanje psa
     public void brisanjePsa(String id){
 
         ObjectId objectid = new ObjectId(id);
@@ -75,6 +82,7 @@ public class PasDAO {
         }
     }
 
+    //Udomljavanje psa
     public void udomljavanjePsa(String id){
 
         ObjectId objectid = new ObjectId(id);
@@ -90,6 +98,7 @@ public class PasDAO {
         }
     }
 
+    //Dodavanje pocetnih pasa
     public void dodavanjePocetnihPasa(){
 
         if(getSviPsi().isEmpty()){

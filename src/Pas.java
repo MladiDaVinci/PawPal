@@ -8,7 +8,8 @@ public class Pas {
     private String status;
     private String velicina;
 
-    public Pas(String ime, int dob, String pasmina, String status, String velicina) { //Konstruktor
+    //Konstruktor
+    public Pas(String ime, int dob, String pasmina, String status, String velicina) {
         this.ime = ime;
         this.dob = dob;
         this.pasmina = pasmina;
@@ -32,7 +33,7 @@ public class Pas {
 
         this.dob = dob;
     }
-        //getteri i setteri za pasminu
+        //getter i setter za pasminu
     public String getPasmina() {
 
         return pasmina;
@@ -52,7 +53,7 @@ public class Pas {
 
         this.status = status;
     }
-        //getteri i setteri za veličinu
+        //getter i setter za veličinu
     public String getVelicina() {
 
         return velicina;
@@ -63,6 +64,7 @@ public class Pas {
         this.velicina = velicina;
     }
 
+    //getter i setter za ID
     public ObjectId getId() {
         return id;
     }
@@ -70,6 +72,7 @@ public class Pas {
         this.id = id;
     }
 
+    //Metoda za konverziju
     public Document toDocument() {
         return new Document("ime", ime)
                 .append("dob", dob)

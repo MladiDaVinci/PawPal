@@ -4,9 +4,12 @@ import com.mongodb.client.MongoDatabase;
 import org.bson.Document;
 public class MongoDBConnection {
 
+    //Adresa MongoDB servera
     private static final String CONNECTION_STRING =
             "mongodb://localhost:27017";
     private static MongoClient mongoClient;
+
+    //Metoda za povezivanje sa bazom
     public static MongoDatabase connect() {
         try {
             mongoClient = MongoClients.create(CONNECTION_STRING);
@@ -23,6 +26,7 @@ public class MongoDBConnection {
             return null;
         }
     }
+    //<Metoda za zatvaranje konekcije
     public static void disconnect() {
         if (mongoClient != null) {
             mongoClient.close();

@@ -104,6 +104,32 @@ public class PawPal {
                     "Dob mora biti broj.");
         }
         });
+
+        brisanjeButton.addActionListener(e -> {
+            int red =  psiTable.getSelectedRow();
+
+            if(red == -1){
+                JOptionPane.showMessageDialog(null,
+                        "Odaberite psa iz tabele.");
+                return;
+            }
+
+            int potvrda = JOptionPane.showConfirmDialog(null,
+                    "Jeste li sigurni da želite obrisati ovaj karton?",
+                    "Potvrda brisanja", JOptionPane.YES_NO_OPTION);
+
+            if(potvrda == JOptionPane.YES_OPTION){
+                Pas pas = lista.get(red);
+
+                pasDAO.brisanjePsa(pas.getId().toString());
+
+                ucitajPseUTabelu();
+
+                imeField.setText("");
+                dobField.setText("");
+                pasminaField.setText("");
+            }
+        });
     }
 
     private void ucitajPseUTabelu() {

@@ -1,6 +1,8 @@
 import javax.swing.*;
 import javax.swing.table.DefaultTableModel;
 import java.util.ArrayList;
+import java.io.FileWriter;
+
 
 public class PawPal {
     private JPanel mainPanel;
@@ -153,6 +155,10 @@ public class PawPal {
 
             }
         });
+
+        exportButton.addActionListener(e -> {
+            exportIzvjestaja();
+        });
     }
 
     private void ucitajPseUTabelu() {
@@ -178,6 +184,69 @@ public class PawPal {
             });
         }
         psiTable.setModel(model);
+    }
+
+    private void exportIzvjestaja() {
+        ArrayList<Pas> psi = pasDAO.getSviPsi();
+
+        int ukupno = psi.size();
+
+        int uSklonistu = 0;
+        int udomljeni = 0;
+        int naLijecenju = 0;
+
+        int mali = 0;
+        int srednji = 0;
+        int veliki = 0;
+
+        for (Pas p : psi) {
+            if (p.getStatus().equals("U skloništu")) {
+                uSklonistu++;
+            }
+            if (p.getStatus().equals("Udomljen")) {
+                udomljeni++;
+            }
+            if (p.getStatus().equals("Na liječenju")) {
+                naLijecenju++;
+            }
+            if (p.getVelicina().equals("Mali")) {
+                mali++;
+            }
+            if (p.getVelicina().equals("Srednji")) {
+                srednji++;
+            }
+            if (p.getVelicina().equals("Veliki")) {
+                veliki++;
+            }
+
+        }
+
+        try {
+            FileWriter writer = new FileWriter("izvjestaj.txt");
+
+            writer.write("PAWPAL KARTOTEKA - IZVJEŠTAJ\n\n");
+
+            writer.write("Ukupan broj pasa: " + ukupno + "\n\n");
+
+            writer.write("Prema statusu:\n");
+            writer.write("U skloništu: " + uSklonistu + "\n");
+            writer.write("Udomljen: " + udomljeni + "\n");
+            writer.write("Na liječenju: " + naLijecenju + "\n\n");
+
+            writer.write("Prema veličini:\n");
+            writer.write("Mali: " + mali + "\n");
+            writer.write("Srednji: " + srednji + "\n");
+            writer.write("Veliki: " + veliki + "\n");
+
+            writer.close();
+
+            JOptionPane.showMessageDialog(null,
+                    "Izvještaj je uspješno sačuvan.");
+
+        } catch (Exception ex) {
+            JOptionPane.showMessageDialog(null,
+                    "Greška prilikom zapisivanja izvještaja.");
+        }
     }
 
     public JPanel getMainPanel() {

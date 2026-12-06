@@ -28,6 +28,33 @@ public class PawPal {
         this.pasDAO = pasDAO;
 
         ucitajPseUTabelu();
+
+        upisButton.addActionListener(e -> {
+            try {
+                String ime = imeField.getText();
+                int dob = Integer.parseInt(dobField.getText());
+                String pasmina = pasminaField.getText();
+                String status = (String) statusCombo.getSelectedItem();
+                String velicina = (String) velicinaCombo.getSelectedItem();
+                if(ime.isEmpty() || pasmina.isEmpty()){
+                    JOptionPane.showMessageDialog(null,
+                            "Ime i pasmina ne mogu biti prazni.");
+                        return;
+                }
+                Pas pas = new Pas(ime, dob, pasmina, status, velicina);
+
+                pasDAO.dodavanjePsa(pas);
+
+                ucitajPseUTabelu();
+
+                imeField.setText("");
+                dobField.setText("");
+                pasminaField.setText("");
+            } catch (NumberFormatException ex) {
+                JOptionPane.showMessageDialog(null,
+                        "Dob mora biti broj.");
+            }
+        });
     }
 
     private void ucitajPseUTabelu() {

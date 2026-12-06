@@ -23,6 +23,8 @@ public class PawPal {
     private JTable psiTable;
 
     private PasDAO pasDAO;
+    private ArrayList<Pas> lista;
+
 
     public PawPal(PasDAO pasDAO) {
         this.pasDAO = pasDAO;
@@ -55,10 +57,57 @@ public class PawPal {
                         "Dob mora biti broj.");
             }
         });
+
+        psiTable.getSelectionModel().addListSelectionListener(e -> {
+            int red = psiTable.getSelectedRow();
+
+            if(red != -1){
+                Pas pas = lista.get(red);
+
+                imeField.setText(pas.getIme());
+                dobField.setText(String.valueOf(pas.getDob()));
+                pasminaField.setText(pas.getPasmina());
+                statusCombo.setSelectedItem(pas.getStatus());
+                velicinaCombo.setSelectedItem(pas.getVelicina());
+            }
+        });
+
+        azuriranjeButton.addActionListener(e -> {
+            int red = psiTable.getSelectedRow();
+
+            if(red == -1){
+                JOptionPane.showMessageDialog(null,
+                        "Odaberite psa iz tabele.");
+                return;
+            }
+        try{
+            Pas pas = lista.get(red);
+
+            String ime = imeField.getText();
+            int dob = Integer.parseInt(dobField.getText());
+            String pasmina = pasminaField.getText();
+            String status = (String) statusCombo.getSelectedItem();
+            String velicina = (String) velicinaCombo.getSelectedItem();
+
+            if(ime.isEmpty() || pasmina.isEmpty()){
+                JOptionPane.showMessageDialog(null,
+                        "Ime i pasmina ne mogu biti prazn.");
+                return;
+            }
+
+            pasDAO.azuriranjePsa(pas.getId().toString(),
+                    ime, dob, pasmina, status, velicina);
+
+            ucitajPseUTabelu();
+        } catch(NumberFormatException ex){
+            JOptionPane.showMessageDialog(null,
+                    "Dob mora biti broj.");
+        }
+        });
     }
 
     private void ucitajPseUTabelu() {
-        ArrayList<Pas> lista = pasDAO.getSviPsi();
+        lista = pasDAO.getSviPsi();
 
         DefaultTableModel model = new DefaultTableModel();
 
